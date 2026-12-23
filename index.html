@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100e1b">
+
+    <title>ISAAC & GABRIELA</title>
+
+    <!-- Hoja de estilos externa -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-container">
+
+        <!-- =================================
+             ENCABEZADO
+        ================================== -->
+
+        <header class="game-header">
+            <div class="brand">
+                ✦ UNA HISTORIA POR ESCRIBIR
+            </div>
+
+            <div class="save-indicator" id="saveStatus">
+                Progreso guardado
+            </div>
+        </header>
+
+
+        <!-- =================================
+             MENÚ PRINCIPAL
+        ================================== -->
+
+        <main>
+
+            <section id="homeScreen" class="screen active">
+
+                <div class="main-menu">
+
+                    <div class="menu-decoration">
+                        ✧
+                    </div>
+
+                    <p class="eyebrow">
+                        UNA HISTORIA DE AMOR, RECUERDOS Y DESTINO
+                    </p>
+
+                    <h1>
+                        ISAAC
+                        <span>&</span>
+                        GABRIELA
+                    </h1>
+
+                    <p class="game-subtitle">
+                        Una conexión que comenzó con un mensaje
+                        y una historia que todavía busca su final.
+                    </p>
+
+                    <div class="menu-buttons">
+
+                        <button
+                            id="newGameBtn"
+                            class="btn primary">
+                            Nueva partida
+                        </button>
+
+                        <button
+                            id="continueBtn"
+                            class="btn">
+                            Continuar
+                        </button>
+
+                        <button
+                            id="memoriesBtn"
+                            class="btn">
+                            Recuerdos
+                        </button>
+
+                        <button
+                            id="settingsBtn"
+                            class="btn">
+                            Configuración
+                        </button>
+
+                    </div>
+
+                    <p class="version">
+                        VERSIÓN 1.0 · VISUAL NOVEL
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PANTALLA DE HISTORIA
+            ================================== -->
+
+            <section id="storyScreen" class="screen">
+
+                <div class="story-header">
+
+                    <span id="chapterNumber">
+                        CAPÍTULO 01
+                    </span>
+
+                    <span id="chapterTitle">
+                        Una conexión inesperada
+                    </span>
+
+                </div>
+
+
+                <!-- ESCENARIO -->
+
+                <div
+                    id="sceneBackground"
+                    class="scene-background">
+
+                    <div class="scene-overlay"></div>
+
+                    <!-- PERSONAJE ISAAC -->
+
+                    <div
+                        id="isaacCharacter"
+                        class="character isaac">
+
+                        <img
+                            id="isaacImage"
+                            src="assets/isaac.png"
+                            alt="Isaac">
+
+                    </div>
+
+
+                    <!-- PERSONAJE GABRIELA -->
+
+                    <div
+                        id="gabrielaCharacter"
+                        class="character gabriela">
+
+                        <img
+                            id="gabrielaImage"
+                            src="assets/gabriela.png"
+                            alt="Gabriela">
+
+                    </div>
+
+                    <!-- NOMBRE DE LA ESCENA -->
+
+                    <div
+                        id="sceneLocation"
+                        class="scene-location">
+
+                        Cartago, Costa Rica
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAJA DE DIÁLOGO -->
+
+                <div class="dialogue-box">
+
+                    <div
+                        id="speakerName"
+                        class="speaker-name">
+
+                        NARRADOR
+
+                    </div>
+
+                    <div
+                        id="dialogueText"
+                        class="dialogue-text">
+
+                        La historia está a punto de comenzar...
+
+                    </div>
+
+                    <div class="dialogue-controls">
+
+                        <button
+                            id="historyBtn"
+                            class="btn secondary">
+
+                            Historial
+
+                        </button>
+
+                        <button
+                            id="nextDialogueBtn"
+                            class="btn primary">
+
+                            Continuar →
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPCIONES DEL JUGADOR -->
+
+                <div
+                    id="choicesContainer"
+                    class="choices-container">
+
+                    <!-- Las decisiones se generan con JavaScript -->
+
+                </div>
+
+
+                <!-- INDICADORES EMOCIONALES -->
+
+                <section class="emotion-panel">
+
+                    <h3>
+                        Estado emocional de Isaac
+                    </h3>
+
+                    <div class="emotion-stat">
+
+                        <span>Ilusión</span>
+
+                        <div class="progress">
+                            <div
+                                id="hopeBar"
+                                class="progress-fill">
+                            </div>
+                        </div>
+
+                        <span id="hopeValue">50</span>
+
+                    </div>
+
+
+                    <div class="emotion-stat">
+
+                        <span>Nostalgia</span>
+
+                        <div class="progress">
+                            <div
+                                id="nostalgiaBar"
+                                class="progress-fill">
+                            </div>
+                        </div>
+
+                        <span id="nostalgiaValue">50</span>
+
+                    </div>
+
+
+                    <div class="emotion-stat">
+
+                        <span>Autoestima</span>
+
+                        <div class="progress">
+                            <div
+                                id="selfEsteemBar"
+                                class="progress-fill">
+                            </div>
+                        </div>
+
+                        <span id="selfEsteemValue">50</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONTROLES DE PARTIDA -->
+
+                <div class="game-controls">
+
+                    <button
+                        id="saveGameBtn"
+                        class="btn">
+
+                        Guardar partida
+
+                    </button>
+
+                    <button
+                        id="mainMenuBtn"
+                        class="btn">
+
+                        Menú principal
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 ÁLBUM DE RECUERDOS
+            ================================== -->
+
+            <section id="memoriesScreen" class="screen">
+
+                <div class="content-panel">
+
+                    <h2>
+                        Álbum de recuerdos
+                    </h2>
+
+                    <p>
+                        Cada recuerdo guarda un pequeño fragmento
+                        de esta historia.
+                    </p>
+
+                    <div class="memory-grid">
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/recuerdo-instagram.jpg"
+                                alt="Primer mensaje">
+                            <h3>El primer mensaje</h3>
+                            <p>Todo comenzó en Instagram.</p>
+                        </article>
+
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/recuerdo-cartago.jpg"
+                                alt="Primera salida">
+                            <h3>Una tarde en Cartago</h3>
+                            <p>El día en que finalmente se conocieron.</p>
+                        </article>
+
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/recuerdo-cas.jpg"
+                                alt="Fresco de cas">
+                            <h3>El fresco de cas</h3>
+                            <p>Una pequeña anécdota para recordar.</p>
+                        </article>
+
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/recuerdo-navidad.jpg"
+                                alt="Luces navideñas">
+                            <h3>Luces de Navidad</h3>
+                            <p>Una caminata y un momento especial.</p>
+                        </article>
+
+
+                        <article class="memory-card">
+                            <img
+                                src="assets/recuerdo-beso.jpg"
+                                alt="Primer beso">
+                            <h3>El primer beso</h3>
+                            <p>Un instante que quedó en la memoria.</p>
+                        </article>
+
+
+                        <article class="memory-card locked">
+                            <div class="locked-icon">🔒</div>
+                            <h3>Un futuro incierto</h3>
+                            <p>Recuerdo todavía por descubrir.</p>
+                        </article>
+
+                    </div>
+
+                    <button
+                        id="backFromMemoriesBtn"
+                        class="btn primary">
+
+                        Volver
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CONFIGURACIÓN
+            ================================== -->
+
+            <section id="settingsScreen" class="screen">
+
+                <div class="content-panel">
+
+                    <h2>Configuración</h2>
+
+                    <div class="setting-option">
+
+                        <label for="musicVolume">
+                            Volumen de música
+                        </label>
+
+                        <input
+                            type="range"
+                            id="musicVolume"
+                            min="0"
+                            max="100"
+                            value="70">
+
+                    </div>
+
+
+                    <div class="setting-option">
+
+                        <label for="effectsVolume">
+                            Volumen de efectos
+                        </label>
+
+                        <input
+                            type="range"
+                            id="effectsVolume"
+                            min="0"
+                            max="100"
+                            value="80">
+
+                    </div>
+
+
+                    <div class="setting-option">
+
+                        <label for="typingSpeed">
+                            Velocidad de los diálogos
+                        </label>
+
+                        <select id="typingSpeed">
+
+                            <option value="slow">
+                                Lenta
+                            </option>
+
+                            <option value="normal" selected>
+                                Normal
+                            </option>
+
+                            <option value="fast">
+                                Rápida
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        id="backFromSettingsBtn"
+                        class="btn primary">
+
+                        Volver
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 HISTORIAL DE DIÁLOGOS
+            ================================== -->
+
+            <div
+                id="historyModal"
+                class="modal hidden">
+
+                <div class="modal-content">
+
+                    <h2>Historial de conversación</h2>
+
+                    <div id="historyContent">
+
+                        <!-- Mensajes anteriores -->
+
+                    </div>
+
+                    <button
+                        id="closeHistoryBtn"
+                        class="btn primary">
+
+                        Cerrar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 PANTALLA DE FINAL
+            ================================== -->
+
+            <section id="endingScreen" class="screen">
+
+                <div class="ending-panel">
+
+                    <p class="eyebrow">
+                        FINAL DE LA HISTORIA
+                    </p>
+
+                    <h2 id="endingTitle">
+                        Una historia por escribir
+                    </h2>
+
+                    <p id="endingDescription">
+                        Cada decisión construye un destino diferente.
+                    </p>
+
+                    <button
+                        id="restartBtn"
+                        class="btn primary">
+
+                        Volver a comenzar
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================
+             REPRODUCTOR DE AUDIO
+        ================================== -->
+
+        <audio
+            id="backgroundMusic"
+            src="assets/musica-principal.mp3"
+            loop>
+        </audio>
+
+        <audio
+            id="soundEffect"
+            src="assets/click.mp3">
+        </audio>
+
+
+        <!-- =================================
+             PIE DE PÁGINA
+        ================================== -->
+
+        <footer class="game-footer">
+
+            <p>
+                ISAAC & GABRIELA
+            </p>
+
+            <span>
+                Una historia de recuerdos, decisiones y posibilidades.
+            </span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript externo -->
+    <script src="script.js"></script>
+
+</body>
+</html>

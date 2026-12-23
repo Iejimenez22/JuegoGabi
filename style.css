@@ -1,0 +1,920 @@
+
+/* =========================================
+   ISAAC & GABRIELA
+   ESTILO VISUAL CINEMATOGRÁFICO ANIME
+========================================= */
+
+:root {
+    --background: #100e1b;
+    --background-light: #1b1729;
+    --panel: #211b32;
+    --panel-light: #302641;
+
+    --pink: #f29ab5;
+    --pink-light: #ffc5d5;
+    --purple: #a879bd;
+    --gold: #f2c879;
+
+    --white: #fff8f4;
+    --muted: #c5b9cc;
+
+    --border: rgba(255,255,255,0.12);
+    --shadow: 0 15px 40px rgba(0,0,0,0.35);
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   REINICIO GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #403050 0%,
+            var(--background) 65%
+        );
+
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.game-container {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+}
+
+.brand {
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.save-indicator {
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   PANTALLAS
+========================================= */
+
+.screen {
+    display: none;
+    flex-direction: column;
+    gap: 20px;
+    animation: fadeIn 0.6s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   MENÚ PRINCIPAL
+========================================= */
+
+.main-menu {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+    border-radius: 28px;
+    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(60,41,72,0.85),
+            rgba(22,19,38,0.95)
+        );
+
+    box-shadow: var(--shadow);
+}
+
+.main-menu::before,
+.main-menu::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.main-menu::before {
+    width: 350px;
+    height: 350px;
+}
+
+.main-menu::after {
+    width: 500px;
+    height: 500px;
+}
+
+.menu-decoration {
+    font-size: 3rem;
+    color: var(--gold);
+    animation: floating 4s infinite ease-in-out;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.main-menu h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 0.95;
+    margin: 20px 0;
+    color: #fff0e9;
+
+    text-shadow:
+        0 5px 30px rgba(242,154,181,0.4);
+}
+
+.main-menu h1 span {
+    display: block;
+    color: var(--pink);
+    font-size: 0.65em;
+    margin: 8px 0;
+}
+
+.game-subtitle {
+    max-width: 550px;
+    color: #e2d2df;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.version {
+    color: #9d8da7;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.menu-buttons {
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 20px;
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-3px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn.primary {
+    background:
+        linear-gradient(
+            120deg,
+            #d86f9c,
+            #a45d9e
+        );
+
+    border: none;
+    color: white;
+
+    box-shadow:
+        0 8px 25px rgba(216,111,156,0.3);
+}
+
+.btn.primary:hover {
+    box-shadow:
+        0 10px 35px rgba(216,111,156,0.5);
+}
+
+.btn.secondary {
+    background: var(--panel-light);
+}
+
+.btn.gold {
+    color: var(--gold);
+    border-color: rgba(242,200,121,0.5);
+}
+
+/* =========================================
+   ENCABEZADO DE HISTORIA
+========================================= */
+
+.story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   ESCENARIOS
+========================================= */
+
+.scene-background {
+    width: 100%;
+    min-height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+
+    background:
+        linear-gradient(
+            180deg,
+            #423653,
+            #27213c 55%,
+            #171525
+        );
+
+    box-shadow: var(--shadow);
+}
+
+.scene-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 75% 20%,
+            rgba(255,220,235,0.16),
+            transparent 30%
+        );
+
+    pointer-events: none;
+}
+
+.scene-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(12,10,20,0.65),
+            transparent 60%
+        );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   PERSONAJES
+========================================= */
+
+.character {
+    position: absolute;
+    bottom: 0;
+    width: 45%;
+    height: 90%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 2;
+}
+
+.character img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+
+    animation: characterAppear 0.8s ease;
+}
+
+.character.isaac {
+    left: 3%;
+}
+
+.character.gabriela {
+    right: 3%;
+}
+
+@keyframes characterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   UBICACIÓN DE ESCENA - CORREGIDO
+========================================= */
+
+#sceneLocation {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    bottom: auto;
+    z-index: 5;
+    margin: 0;
+
+    padding: 8px 12px;
+
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    border-radius: 8px;
+
+    color: #fff;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   CAJA DE DIÁLOGO
+========================================= */
+
+.dialogue-box {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--panel-light),
+            var(--panel)
+        );
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.speaker-name {
+    color: var(--pink);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.dialogue-text {
+    min-height: 65px;
+    color: var(--white);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.dialogue-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* =========================================
+   OPCIONES DE DECISIÓN
+========================================= */
+
+.choices-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.choice-button {
+    padding: 17px;
+    text-align: left;
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.choice-button:hover {
+    background: rgba(242,154,181,0.12);
+    border-color: var(--pink);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   ESTADO EMOCIONAL
+========================================= */
+
+.emotion-panel {
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+}
+
+.emotion-panel h3 {
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+    color: var(--gold);
+}
+
+.emotion-stat {
+    display: grid;
+    grid-template-columns: 100px 1fr 30px;
+    align-items: center;
+    gap: 10px;
+    margin: 13px 0;
+    font-size: 0.8rem;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 50%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--pink)
+        );
+
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* =========================================
+   CONTROLES DE PARTIDA
+========================================= */
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================================
+   ÁLBUM DE RECUERDOS
+========================================= */
+
+.content-panel {
+    padding: 25px;
+    border-radius: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.content-panel h2 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.content-panel > p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.memory-card {
+    overflow: hidden;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink);
+}
+
+.memory-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-card h3 {
+    font-size: 0.9rem;
+    padding: 12px 12px 5px;
+}
+
+.memory-card p {
+    color: var(--muted);
+    font-size: 0.75rem;
+    padding: 0 12px 15px;
+    line-height: 1.5;
+}
+
+.memory-card.locked {
+    opacity: 0.55;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 170px;
+}
+
+.locked-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   CONFIGURACIÓN
+========================================= */
+
+.setting-option {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.setting-option label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.setting-option input {
+    width: 100%;
+    accent-color: var(--pink);
+}
+
+.setting-option select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--background-light);
+    color: var(--white);
+}
+
+/* =========================================
+   VENTANA MODAL
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+}
+
+/* =========================================
+   FINAL DE HISTORIA
+========================================= */
+
+.ending-panel {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    border-radius: 25px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #69435f,
+            #191426 75%
+        );
+
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.ending-panel h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin: 15px 0;
+}
+
+.ending-panel p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 500px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.game-footer {
+    text-align: center;
+    padding: 15px;
+    color: #988ba3;
+    font-size: 0.75rem;
+    line-height: 1.8;
+}
+
+.game-footer p {
+    color: var(--pink);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 800px) {
+
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .scene-background {
+        min-height: 350px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .game-container {
+        padding: 12px;
+    }
+
+    .main-menu {
+        min-height: 75vh;
+        padding: 25px 15px;
+    }
+
+    .main-menu h1 {
+        font-size: 3rem;
+    }
+
+    .game-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .story-header {
+        font-size: 0.65rem;
+    }
+
+    .scene-background {
+        min-height: 270px;
+    }
+
+    .character {
+        width: 48%;
+        height: 85%;
+    }
+
+    .dialogue-box {
+        padding: 17px;
+    }
+
+    .dialogue-text {
+        font-size: 0.9rem;
+    }
+
+    .choices-container {
+        grid-template-columns: 1fr;
+    }
+
+    .emotion-stat {
+        grid-template-columns: 80px 1fr 25px;
+        font-size: 0.7rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .memory-card h3 {
+        font-size: 0.8rem;
+    }
+
+    .memory-card p {
+        font-size: 0.7rem;
+    }
+
+    .dialogue-controls {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .dialogue-controls .btn {
+        width: 100%;
+    }
+
+    .game-controls .btn {
+        flex: 1;
+    }
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .main-menu h1 {
+        font-size: 2.5rem;
+    }
+
+    .memory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        font-size: 0.65rem;
+    }
+}
+
+/* =========================================
+   MODO HORIZONTAL
+========================================= */
+
+@media screen and (orientation: landscape) and (max-height: 600px) {
+
+    .game-container {
+        max-width: 1200px;
+    }
+
+    .scene-background {
+        min-height: 75vh;
+    }
+
+    .character {
+        height: 95%;
+    }
+
+    .dialogue-box {
+        padding: 15px 20px;
+    }
+
+    .dialogue-text {
+        min-height: 40px;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
