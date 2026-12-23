@@ -1,0 +1,16 @@
+ISAAC & GABRIELA — carpeta assets
+====================================
+
+Contenido:
+- isaac.png / gabriela.png: imágenes provisionales de personaje.
+- recuerdo-*.jpg: fondos ilustrativos para el álbum de recuerdos.
+- musica-principal.mp3: música ambiental original (si se generó MP3).
+- click.mp3: efecto de clic original (si se generó MP3).
+
+IMPORTANTE:
+Estas imágenes son marcadores visuales provisionales para que el juego pueda
+ejecutarse desde el primer momento. No son retratos anime finales ni sprites
+transparentes. Puedes reemplazarlas por las ilustraciones definitivas usando
+exactamente los mismos nombres de archivo.
+
+Coloca esta carpeta assets junto a index.html, style.css y script.js.
